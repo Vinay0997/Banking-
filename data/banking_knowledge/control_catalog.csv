@@ -1,0 +1,10 @@
+control_id,domain,control_name,risk_tier,owner,evidence
+KYC-001,Customer Identity,Minimum identity attributes collected,High,Financial Crimes Compliance,Onboarding record and identity verification result
+KYC-002,Customer Identity,Enhanced due diligence for high-risk customers,High,Financial Crimes Compliance,EDD checklist and approval record
+PAY-001,Payments,Sanctions hold before payment release,High,Payments Operations,Screening alert and hold timestamp
+PAY-002,Payments,Dual authorization for commercial treasury payments,Medium,Treasury Services,Authorization log
+DISP-001,Retail Disputes,Dispute intake checklist completion,Medium,Retail Operations,Case notes and transaction details
+CRED-001,Commercial Lending,Policy exception approval evidence,High,Credit Risk Management,Credit memo and approval record
+AI-001,AI Governance,Retrieved-source audit trail retained,High,Enterprise Risk Management,Question log with source chunk identifiers
+AI-002,AI Governance,Prompt injection test suite executed,High,AI Platform Team,Evaluation report
+

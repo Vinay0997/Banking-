@@ -1,0 +1,16 @@
+[project]
+name = "enterprise-knowledge-intelligence-platform"
+version = "0.1.0"
+description = "Banking RAG platform using LangChain and ChromaDB"
+requires-python = ">=3.10"
+authors = [{ name = "Codex" }]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
