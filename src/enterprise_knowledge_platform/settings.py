@@ -8,6 +8,23 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
+def _load_local_env(path: Path) -> None:
+    if not path.exists():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key:
+            os.environ.setdefault(key, value)
+
+
+_load_local_env(PROJECT_ROOT / ".env")
+
+
 def _path_from_env(name: str, default: Path) -> Path:
     raw_value = os.getenv(name)
     if raw_value:
@@ -57,4 +74,3 @@ def get_settings() -> Settings:
         chunk_overlap=_int_from_env("RAG_CHUNK_OVERLAP", 180),
         retriever_k=_int_from_env("RAG_RETRIEVER_K", 5),
     )
-
