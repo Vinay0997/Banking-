@@ -40,6 +40,7 @@ Core packages:
 |   |-- vectorstore.py            ChromaDB initialization and ingestion
 |   |-- agentic_workflow.py       Inquiry orchestration workflow
 |   |-- guardrails.py             Basic banking response safeguards
+|   |-- web/                      Browser interface served by FastAPI
 |   `-- settings.py               Environment-backed settings
 `-- tests/                        Lightweight validation tests
 ```
@@ -84,7 +85,14 @@ python -m enterprise_knowledge_platform.cli ask "What should operations do when 
 uvicorn enterprise_knowledge_platform.api:app --reload
 ```
 
+Open `http://127.0.0.1:8000` for the web interface.
 Open `http://127.0.0.1:8000/docs` for the API console.
+
+You can also start the web interface with:
+
+```powershell
+.\scripts\run_web.ps1
+```
 
 ## Example Questions
 
@@ -124,4 +132,3 @@ This prototype is designed for local development. A production banking deploymen
 - PII redaction and encryption for source documents, embeddings, traces, and logs.
 - Human approval gates for customer-facing, legal, compliance, or credit decisions.
 - Model monitoring, retrieval evaluation, prompt-injection testing, and audit trails.
-

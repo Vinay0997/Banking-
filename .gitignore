@@ -8,10 +8,10 @@ env/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*.egg-info/
 runtime/
 artifacts/rendered/
 artifacts/*.docx
 artifacts/*.png
 artifacts/*.pdf
 *.log
-

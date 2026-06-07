@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Enterprise Banking Knowledge Intelligence</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace navigation">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">EK</div>
+          <div>
+            <p class="eyebrow">Banking RAG</p>
+            <h1>Knowledge Intelligence</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Primary">
+          <a href="#ask-panel" class="active">Ask</a>
+          <a href="#workflow-panel">Workflow</a>
+          <a href="#source-panel">Sources</a>
+          <a href="/docs" target="_blank" rel="noreferrer">API Docs</a>
+        </nav>
+
+        <section class="status-panel" aria-label="System status">
+          <p class="panel-label">System</p>
+          <div class="status-row">
+            <span class="status-dot" id="health-dot"></span>
+            <span id="health-text">Checking API</span>
+          </div>
+          <button class="secondary-button" id="ingest-button" type="button">
+            Run ingestion
+          </button>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Enterprise Banking Knowledge Intelligence & Agentic RAG Automation Platform</p>
+            <h2>Operations console</h2>
+          </div>
+          <div class="top-actions">
+            <button class="ghost-button" id="clear-button" type="button">Clear</button>
+            <button class="secondary-button" id="ask-submit" type="button">Ask only</button>
+            <button class="primary-button" id="workflow-submit" type="button">Run workflow</button>
+          </div>
+        </header>
+
+        <section class="question-band" id="ask-panel" aria-label="Ask a banking question">
+          <label for="question-input">Question</label>
+          <textarea
+            id="question-input"
+            rows="4"
+            placeholder="What should operations do when a wire payment is flagged for sanctions review?"
+          ></textarea>
+          <div class="question-actions">
+            <button class="secondary-button" data-example="What should operations do when a wire payment is flagged for sanctions review?" type="button">
+              Sanctions review
+            </button>
+            <button class="secondary-button" data-example="What evidence is required before approving a commercial lending exception?" type="button">
+              Credit exception
+            </button>
+            <button class="secondary-button" data-example="Can an employee promise provisional credit for a debit-card dispute?" type="button">
+              Dispute intake
+            </button>
+          </div>
+        </section>
+
+        <section class="results-layout">
+          <div class="answer-panel" id="workflow-panel">
+            <div class="section-heading">
+              <div>
+                <p class="panel-label">Assistant response</p>
+                <h3 id="answer-title">Ready for a grounded answer</h3>
+              </div>
+              <span class="badge" id="intent-badge">No run yet</span>
+            </div>
+            <div class="answer-output" id="answer-output">
+              Ask a question, then run the workflow. The answer will cite retrieved banking knowledge and flag human review when required.
+            </div>
+          </div>
+
+          <aside class="insight-panel" aria-label="Workflow details">
+            <section>
+              <p class="panel-label">Next action</p>
+              <p id="next-action">No workflow recommendation yet.</p>
+            </section>
+            <section>
+              <p class="panel-label">Human review</p>
+              <p id="human-review">Pending.</p>
+            </section>
+            <section>
+              <p class="panel-label">Automation notes</p>
+              <ul id="automation-notes">
+                <li>Run a workflow to see controls.</li>
+              </ul>
+            </section>
+          </aside>
+        </section>
+
+        <section class="source-panel" id="source-panel" aria-label="Retrieved sources">
+          <div class="section-heading">
+            <div>
+              <p class="panel-label">Evidence</p>
+              <h3>Retrieved sources</h3>
+            </div>
+          </div>
+          <div class="source-grid" id="sources-output">
+            <div class="source-empty">Sources will appear after a workflow run.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
