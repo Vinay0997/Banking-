@@ -5,14 +5,20 @@ from uuid import NAMESPACE_URL, uuid5
 
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_openai import OpenAIEmbeddings
 
 from enterprise_knowledge_platform.document_loader import load_documents, split_documents
 from enterprise_knowledge_platform.settings import Settings, get_settings
 
 
-def build_embeddings(settings: Settings | None = None) -> OpenAIEmbeddings:
+def build_embeddings(settings: Settings | None = None):
     settings = settings or get_settings()
+    if settings.provider == "gemini":
+        from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
+        return GoogleGenerativeAIEmbeddings(model=settings.embedding_model)
+
+    from langchain_openai import OpenAIEmbeddings
+
     return OpenAIEmbeddings(model=settings.embedding_model)
 
 
@@ -50,7 +56,8 @@ def ingest_knowledge_base(settings: Settings | None = None) -> dict[str, int | s
     return {
         "source_documents": len(raw_documents),
         "chunks_indexed": len(chunks),
+        "provider": settings.provider,
+        "embedding_model": settings.embedding_model,
         "collection_name": settings.collection_name,
         "persist_directory": str(Path(settings.persist_directory)),
     }
-

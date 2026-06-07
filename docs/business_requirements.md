@@ -38,7 +38,7 @@ In scope:
 - Synthetic banking knowledge corpus.
 - LangChain loaders and text splitting.
 - ChromaDB persistent vector store.
-- OpenAI embeddings and chat model integration through LangChain.
+- Gemini embeddings and chat model integration through LangChain, with OpenAI available as an optional provider.
 - CLI and FastAPI interfaces.
 - Agentic workflow wrapper for intent classification, review routing, and next action recommendation.
 - Documentation, test strategy, and PDF report.
@@ -87,7 +87,7 @@ Out of scope for this prototype:
 ## Assumptions
 
 - Source documents are approved before indexing.
-- OpenAI API access is available in the local environment.
+- Gemini API access is available in the local environment.
 - ChromaDB persistence is local for the prototype.
 - Production would add IAM, RBAC, network controls, audit logging, and document-level entitlements.
 
@@ -100,4 +100,3 @@ Out of scope for this prototype:
 | Unauthorized knowledge access | Production design requires document-level permissions before retrieval. |
 | Prompt injection | Retrieved content treated as evidence only, not instruction. |
 | Over-automation | High-risk decisions stop at human review. |
-

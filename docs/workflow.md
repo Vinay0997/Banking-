@@ -8,7 +8,7 @@ flowchart TD
     B --> C["Loader reads markdown, text, CSV, or PDF"]
     C --> D["Metadata added: source, type, index"]
     D --> E["Text splitter creates chunks"]
-    E --> F["OpenAI embedding created"]
+    E --> F["Gemini or OpenAI embedding created"]
     F --> G["Chunk stored in ChromaDB"]
     G --> H["Collection ready for retrieval"]
 ```
@@ -21,7 +21,7 @@ sequenceDiagram
     participant API as CLI or FastAPI
     participant RAG as BankingRAGService
     participant Chroma as ChromaDB
-    participant LLM as ChatOpenAI
+    participant LLM as Gemini or OpenAI chat model
     participant Workflow as Agentic Workflow
 
     User->>API: Ask banking knowledge question
@@ -58,4 +58,3 @@ Expected behavior:
 3. Assistant says to place payment on hold, avoid release confirmation, attach evidence, and route to Financial Crimes Compliance.
 4. Human review is required because sanctions decisions cannot be automated.
 5. Next action recommends compliance case creation.
-

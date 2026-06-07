@@ -5,7 +5,6 @@ from typing import Any
 
 from langchain_core.documents import Document
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_openai import ChatOpenAI
 
 from enterprise_knowledge_platform.guardrails import (
     needs_human_review,
@@ -96,10 +95,23 @@ class BankingRAGService:
             search_type="mmr",
             search_kwargs={"k": self.settings.retriever_k, "fetch_k": 12},
         )
-        self.llm = ChatOpenAI(model=self.settings.chat_model, temperature=0)
+        self.llm = self._build_chat_model()
         self.prompt = ChatPromptTemplate.from_messages(
             [("system", SYSTEM_PROMPT), ("human", HUMAN_PROMPT)]
         )
+
+    def _build_chat_model(self):
+        if self.settings.provider == "gemini":
+            from langchain_google_genai import ChatGoogleGenerativeAI
+
+            return ChatGoogleGenerativeAI(
+                model=self.settings.chat_model,
+                temperature=0,
+            )
+
+        from langchain_openai import ChatOpenAI
+
+        return ChatOpenAI(model=self.settings.chat_model, temperature=0)
 
     def retrieve(self, question: str) -> list[Document]:
         return self.retriever.invoke(question)
@@ -119,4 +131,3 @@ class BankingRAGService:
             sources=extract_sources(documents),
             human_review_required=needs_human_review(safe_question, safe_answer),
         )
-

@@ -6,12 +6,12 @@
 flowchart LR
     A["Approved banking documents"] --> B["LangChain document loaders"]
     B --> C["Recursive text splitter"]
-    C --> D["OpenAI embeddings"]
+    C --> D["Gemini or OpenAI embeddings"]
     D --> E["ChromaDB persistent collection"]
     U["Employee question"] --> R["MMR retriever"]
     E --> R
     R --> P["Grounded banking prompt"]
-    P --> L["ChatOpenAI model"]
+    P --> L["Gemini or OpenAI chat model"]
     L --> G["Guardrails and review flag"]
     G --> O["Answer with citations"]
     G --> W["Agentic workflow next action"]
@@ -23,7 +23,7 @@ flowchart LR
 | --- | --- | --- |
 | Settings | `src/enterprise_knowledge_platform/settings.py` | Environment-backed configuration. |
 | Document loader | `src/enterprise_knowledge_platform/document_loader.py` | File discovery, loading, metadata enrichment, chunking. |
-| Vector store | `src/enterprise_knowledge_platform/vectorstore.py` | OpenAI embeddings and ChromaDB persistence. |
+| Vector store | `src/enterprise_knowledge_platform/vectorstore.py` | Gemini/OpenAI embeddings and ChromaDB persistence. |
 | RAG chain | `src/enterprise_knowledge_platform/rag_chain.py` | Retrieval, prompt construction, LLM invocation, answer packaging. |
 | Guardrails | `src/enterprise_knowledge_platform/guardrails.py` | PII redaction and high-risk topic detection. |
 | Workflow | `src/enterprise_knowledge_platform/agentic_workflow.py` | Intent classification and operational next-action recommendation. |
@@ -49,7 +49,7 @@ Prototype:
 
 - Local Python process.
 - Local ChromaDB persistence.
-- OpenAI API for embeddings and chat model.
+- Gemini API for embeddings and chat model by default, with OpenAI available as an optional provider.
 - Synthetic markdown/CSV documents.
 
 Production:
@@ -69,4 +69,3 @@ Production:
 - Retrieved source names are returned with every answer.
 - High-risk terms trigger human review.
 - Production design requires entitlement filtering before retrieval.
-

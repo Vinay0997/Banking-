@@ -227,7 +227,7 @@ def build_report() -> Path:
         doc,
         "This report documents a banking-domain RAG system built for the Enterprise Knowledge "
         "Intelligence & Agentic Automation Platform. The system indexes synthetic banking "
-        "knowledge, retrieves relevant evidence with ChromaDB, and uses LangChain to generate "
+        "knowledge, retrieves relevant evidence with ChromaDB, and uses LangChain with Gemini by default to generate "
         "grounded answers with source citations and human-review routing.",
     )
     add_callout(
@@ -287,7 +287,7 @@ def build_report() -> Path:
         [
             "LangChain loaders read source documents.",
             "Recursive text splitting creates overlapping chunks with metadata.",
-            "OpenAI embeddings are stored in a persistent ChromaDB collection.",
+            "Gemini embeddings are stored in a persistent ChromaDB collection by default.",
             "The retriever uses MMR to select diverse evidence.",
             "The prompt instructs the LLM to answer only from retrieved context.",
             "Guardrails redact common sensitive values and flag high-risk topics.",
@@ -329,7 +329,7 @@ def build_report() -> Path:
     add_heading(doc, "6. Code Overview")
     add_para(
         doc,
-        "The code uses current LangChain integration patterns for ChromaDB and OpenAI models. "
+        "The code uses current LangChain integration patterns for ChromaDB and Gemini models. "
         "The central service retrieves documents first, formats them into a banking-specific "
         "prompt, and packages the answer with source metadata.",
     )
@@ -337,11 +337,11 @@ def build_report() -> Path:
         doc,
         """
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings, ChatOpenAI
+from langchain_google_genai import GoogleGenerativeAIEmbeddings, ChatGoogleGenerativeAI
 
 vector_store = Chroma(
     collection_name=settings.collection_name,
-    embedding_function=OpenAIEmbeddings(model=settings.embedding_model),
+    embedding_function=GoogleGenerativeAIEmbeddings(model="gemini-embedding-001"),
     persist_directory=str(settings.persist_directory),
 )
 
@@ -349,11 +349,16 @@ retriever = vector_store.as_retriever(
     search_type="mmr",
     search_kwargs={"k": settings.retriever_k, "fetch_k": 12},
 )
+
+llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
 """,
     )
     add_code_block(
         doc,
         """
+export RAG_PROVIDER=gemini
+export GOOGLE_API_KEY="your-gemini-api-key"
+
 python -m enterprise_knowledge_platform.cli ingest
 python -m enterprise_knowledge_platform.cli workflow "What should happen when a wire payment has a sanctions hit?"
 uvicorn enterprise_knowledge_platform.api:app --reload
@@ -409,6 +414,9 @@ uvicorn enterprise_knowledge_platform.api:app --reload
         doc,
         [
             "LangChain Chroma vector store integration: https://docs.langchain.com/oss/python/integrations/vectorstores/chroma",
+            "LangChain Google Generative AI chat integration: https://docs.langchain.com/oss/python/integrations/chat/google_generative_ai",
+            "LangChain Google Generative AI embeddings reference: https://reference.langchain.com/python/langchain-google-genai/embeddings/GoogleGenerativeAIEmbeddings",
+            "Google Gemini API models: https://ai.google.dev/gemini-api/docs/models",
             "LangChain OpenAI chat model integration: https://docs.langchain.com/oss/python/integrations/chat/openai",
             "LangChain OpenAI embeddings integration: https://docs.langchain.com/oss/python/integrations/embeddings/openai",
         ],
@@ -420,4 +428,3 @@ uvicorn enterprise_knowledge_platform.api:app --reload
 
 if __name__ == "__main__":
     print(build_report())
-

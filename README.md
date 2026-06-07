@@ -4,7 +4,7 @@ Banking-domain Retrieval Augmented Generation (RAG) platform built with LangChai
 
 The repository includes:
 
-- A Python RAG application using LangChain, OpenAI chat/embedding integrations, and ChromaDB.
+- A Python RAG application using LangChain, Gemini/OpenAI model integrations, and ChromaDB.
 - Synthetic banking knowledge documents for KYC/AML, disputes, lending, payments, risk controls, and operations.
 - Business requirements, architecture, workflow, governance, testing, and implementation documentation.
 - A generated PDF report at `docs/Enterprise_Knowledge_Intelligence_RAG_Report.pdf`.
@@ -20,6 +20,7 @@ Core packages:
 - `langchain`
 - `langchain-chroma`
 - `chromadb`
+- `langchain-google-genai`
 - `langchain-openai`
 - `langchain-community`
 - `fastapi`
@@ -64,7 +65,7 @@ pip install -r requirements.txt
 
 ```powershell
 Copy-Item .env.example .env
-# Edit .env and set OPENAI_API_KEY.
+# Edit .env and set GOOGLE_API_KEY for Gemini.
 ```
 
 4. Ingest the banking knowledge corpus into ChromaDB.
@@ -98,6 +99,8 @@ You can also start the web interface with:
 
 Open `notebooks/run_on_colab.ipynb` in Google Colab to run the project from a browser notebook. The notebook includes cells for cloning the repository, installing dependencies, adding the API key through a hidden prompt, ingesting ChromaDB data, testing the CLI workflow, and launching the web interface through Colab's local port viewer.
 
+The default provider is Gemini when `RAG_PROVIDER=gemini` and `GOOGLE_API_KEY` are set. If you switch providers, clear `runtime/chroma` and ingest again because different embedding providers produce different vector dimensions.
+
 ## Example Questions
 
 - What evidence is required before approving a small-business credit exception?
@@ -111,7 +114,7 @@ Open `notebooks/run_on_colab.ipynb` in Google Colab to run the project from a br
 1. Source documents are loaded from `data/banking_knowledge`.
 2. LangChain loaders convert markdown, text, CSV, and PDF files into documents.
 3. Documents are split into overlapping chunks.
-4. OpenAI embeddings are written to a local persistent ChromaDB collection.
+4. Gemini embeddings are written to a local persistent ChromaDB collection by default.
 5. User questions are sent to a retriever using MMR search.
 6. Retrieved chunks are inserted into a grounded banking prompt.
 7. The LLM answers with citations and refusal behavior when evidence is missing.
