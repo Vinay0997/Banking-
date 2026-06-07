@@ -94,6 +94,10 @@ You can also start the web interface with:
 .\scripts\run_web.ps1
 ```
 
+## Google Colab
+
+Open `notebooks/run_on_colab.ipynb` in Google Colab to run the project from a browser notebook. The notebook includes cells for cloning the repository, installing dependencies, adding the API key through a hidden prompt, ingesting ChromaDB data, testing the CLI workflow, and launching the web interface through Colab's local port viewer.
+
 ## Example Questions
 
 - What evidence is required before approving a small-business credit exception?
