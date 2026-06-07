@@ -26,6 +26,22 @@ class SettingsTests(unittest.TestCase):
         self.assertEqual(settings.embedding_model, "text-embedding-3-small")
         self.assertEqual(settings.collection_name, "banking_enterprise_knowledge_openai")
 
+    def test_gemini_provider_ignores_stale_openai_defaults(self) -> None:
+        with patch.dict(
+            "os.environ",
+            {
+                "RAG_PROVIDER": "gemini",
+                "RAG_CHAT_MODEL": "gpt-4o-mini",
+                "RAG_EMBEDDING_MODEL": "text-embedding-3-small",
+                "CHROMA_COLLECTION_NAME": "banking_enterprise_knowledge",
+            },
+            clear=True,
+        ):
+            settings = get_settings()
+        self.assertEqual(settings.chat_model, "gemini-2.5-flash")
+        self.assertEqual(settings.embedding_model, "gemini-embedding-001")
+        self.assertEqual(settings.collection_name, "banking_enterprise_knowledge_gemini")
+
 
 if __name__ == "__main__":
     unittest.main()

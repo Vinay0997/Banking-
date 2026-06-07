@@ -68,9 +68,16 @@ async function apiRequest(path, options = {}) {
 async function checkHealth() {
   try {
     const payload = await apiRequest("/health");
+    let config = null;
+    try {
+      config = await apiRequest("/config");
+    } catch {
+      config = null;
+    }
     elements.healthDot.classList.add("ok");
     elements.healthDot.classList.remove("error");
-    elements.healthText.textContent = payload.status === "ok" ? "API online" : "API reachable";
+    const provider = config?.provider ? ` · ${config.provider}` : "";
+    elements.healthText.textContent = payload.status === "ok" ? `API online${provider}` : "API reachable";
   } catch (error) {
     elements.healthDot.classList.add("error");
     elements.healthDot.classList.remove("ok");

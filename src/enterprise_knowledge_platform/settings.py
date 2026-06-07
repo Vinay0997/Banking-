@@ -71,6 +71,34 @@ def _default_collection_name(provider: str) -> str:
     return f"banking_enterprise_knowledge_{suffix}"
 
 
+def _collection_name_from_env(provider: str) -> str:
+    raw_value = os.getenv("CHROMA_COLLECTION_NAME", "").strip()
+    legacy_default = "banking_enterprise_knowledge"
+    if not raw_value or raw_value == legacy_default:
+        return _default_collection_name(provider)
+    return raw_value
+
+
+def _chat_model_from_env(provider: str) -> str:
+    raw_value = os.getenv("RAG_CHAT_MODEL", "").strip()
+    stale_openai_defaults = {"gpt-4o-mini", "gpt-4o"}
+    if provider == "gemini" and raw_value in stale_openai_defaults:
+        return _default_chat_model(provider)
+    if provider == "openai" and raw_value.startswith("gemini-"):
+        return _default_chat_model(provider)
+    return raw_value or _default_chat_model(provider)
+
+
+def _embedding_model_from_env(provider: str) -> str:
+    raw_value = os.getenv("RAG_EMBEDDING_MODEL", "").strip()
+    stale_openai_defaults = {"text-embedding-3-small", "text-embedding-3-large"}
+    if provider == "gemini" and raw_value in stale_openai_defaults:
+        return _default_embedding_model(provider)
+    if provider == "openai" and "gemini" in raw_value:
+        return _default_embedding_model(provider)
+    return raw_value or _default_embedding_model(provider)
+
+
 @dataclass(frozen=True)
 class Settings:
     project_root: Path
@@ -96,11 +124,9 @@ def get_settings() -> Settings:
         persist_directory=_path_from_env(
             "CHROMA_PERSIST_DIRECTORY", PROJECT_ROOT / "runtime" / "chroma"
         ),
-        collection_name=os.getenv("CHROMA_COLLECTION_NAME")
-        or _default_collection_name(provider),
-        chat_model=os.getenv("RAG_CHAT_MODEL") or _default_chat_model(provider),
-        embedding_model=os.getenv("RAG_EMBEDDING_MODEL")
-        or _default_embedding_model(provider),
+        collection_name=_collection_name_from_env(provider),
+        chat_model=_chat_model_from_env(provider),
+        embedding_model=_embedding_model_from_env(provider),
         chunk_size=_int_from_env("RAG_CHUNK_SIZE", 1000),
         chunk_overlap=_int_from_env("RAG_CHUNK_OVERLAP", 180),
         retriever_k=_int_from_env("RAG_RETRIEVER_K", 5),
