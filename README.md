@@ -24,6 +24,7 @@ Core packages:
 - `langchain-openai`
 - `langchain-community`
 - `fastapi`
+- `gradio`
 - `uvicorn`
 
 ## Project Structure
@@ -36,6 +37,7 @@ Core packages:
 |-- src/enterprise_knowledge_platform/
 |   |-- api.py                    FastAPI app
 |   |-- cli.py                    Command line interface
+|   |-- gradio_app.py             Gradio interface for Colab/local demos
 |   |-- document_loader.py        Document loading and chunking
 |   |-- rag_chain.py              Retrieval and answer generation
 |   |-- vectorstore.py            ChromaDB initialization and ingestion
@@ -95,11 +97,25 @@ You can also start the web interface with:
 .\scripts\run_web.ps1
 ```
 
+To run the Gradio interface:
+
+```powershell
+python -m enterprise_knowledge_platform.gradio_app
+```
+
 ## Google Colab
 
 Open `notebooks/run_on_colab.ipynb` in Google Colab to run the project from a browser notebook. The notebook includes cells for cloning the repository, installing dependencies, adding the API key through a hidden prompt, ingesting ChromaDB data, testing the CLI workflow, and launching the web interface through Colab's local port viewer.
 
 The default provider is Gemini when `RAG_PROVIDER=gemini` and `GOOGLE_API_KEY` are set. If you switch providers, clear `runtime/chroma` and ingest again because different embedding providers produce different vector dimensions.
+
+For Colab, the easiest UI is Gradio:
+
+```python
+import os
+os.environ["GRADIO_SHARE"] = "true"
+!python -m enterprise_knowledge_platform.gradio_app
+```
 
 ## Example Questions
 
