@@ -20,6 +20,10 @@ from reportlab.platypus import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REPORT_PATH = PROJECT_ROOT / "docs" / "Enterprise_Knowledge_Intelligence_RAG_Report.pdf"
+GITHUB_REPO_URL = (
+    "https://github.com/Vinay0997/"
+    "Enterprise-Banking-Knowledge-Intelligence-Agentic-RAG-Automation-Platform"
+)
 
 BLUE = colors.HexColor("#2E74B5")
 DARK_BLUE = colors.HexColor("#1F4D78")
@@ -182,15 +186,16 @@ def header_footer(canvas, doc) -> None:
 def build_story(styles: dict[str, ParagraphStyle]) -> list:
     story: list = []
 
-    story.append(para("ENTERPRISE KNOWLEDGE INTELLIGENCE", styles["Title"]))
-    story.append(para("Agentic Automation Platform - Banking RAG System", styles["Subtitle"]))
+    story.append(para("ENTERPRISE BANKING KNOWLEDGE INTELLIGENCE", styles["Title"]))
+    story.append(para("Agentic RAG Automation Platform - Project Presentation Handout", styles["Subtitle"]))
     story.append(
         add_table(
             [
-                ["Project", "Enterprise Knowledge Intelligence & Agentic Automation Platform"],
+                ["Project", "Enterprise Banking Knowledge Intelligence & Agentic RAG Automation Platform"],
                 ["Domain", "Banking knowledge management, operations, risk, and compliance"],
-                ["Build", "LangChain + ChromaDB retrieval augmented generation prototype"],
-                ["Status", "Synthetic implementation package with code, docs, tests, and PDF report"],
+                ["Build", "LangChain + ChromaDB + Gemini retrieval augmented generation prototype"],
+                ["Repository", GITHUB_REPO_URL],
+                ["Status", "Code, synthetic documents, docs, notebook, web UI, Gradio UI, tests, and PDF report"],
             ],
             [1.25, 5.25],
             styles,
@@ -201,24 +206,95 @@ def build_story(styles: dict[str, ParagraphStyle]) -> list:
     story.append(para("1. Executive Summary", styles["H1"]))
     story.append(
         para(
-            "This report documents a banking-domain RAG system built for the Enterprise "
-            "Knowledge Intelligence & Agentic Automation Platform. The system indexes "
-            "synthetic banking knowledge, retrieves relevant evidence with ChromaDB, "
-            "and uses LangChain with Gemini by default to generate grounded answers with source citations and "
-            "human-review routing.",
+            "This report explains the complete banking RAG project in presentation-ready "
+            "language. The platform helps bank employees ask questions about internal "
+            "knowledge such as KYC, payments, sanctions, disputes, lending, contact-center "
+            "escalations, and risk controls. Instead of asking an LLM to guess, the system "
+            "first retrieves relevant source content from ChromaDB and then asks Gemini to "
+            "write a grounded answer from that evidence.",
             styles["Body"],
         )
     )
     story.append(
         add_callout(
-            "<b>Prototype position:</b> The implementation is suitable for local demonstration "
-            "and architecture review. Production banking use requires identity-aware retrieval, "
-            "audit logging, encryption, model governance approval, and workflow integration.",
+            "<b>Presentation positioning:</b> This is a prototype of how a bank can use "
+            "Generative AI safely for internal knowledge support. It gives cited answers "
+            "and workflow guidance, but it does not make final credit, sanctions, legal, "
+            "or compliance decisions.",
             styles,
         )
     )
 
-    story.append(para("2. Business Requirements", styles["H1"]))
+    story.append(para("2. Where The Project And Documents Are Pushed", styles["H1"]))
+    story.append(
+        para(
+            "All project files are pushed to GitHub in the repository shown on the cover page. "
+            "The earlier repository link, Vinay0997/Banking-, redirects to the renamed project "
+            "repository. In the GitHub repository, the documents and code are organized by folder "
+            "so the evaluator can clearly see what was built.",
+            styles["Body"],
+        )
+    )
+    story.append(
+        add_table(
+            [
+                ["GitHub Folder", "What It Contains", "Presentation Explanation"],
+                [
+                    "data/banking_knowledge/",
+                    "Synthetic banking knowledge documents in Markdown and CSV.",
+                    "This is the knowledge base used by the RAG model.",
+                ],
+                [
+                    "docs/",
+                    "Business requirements, architecture, workflow, governance, testing notes, and PDF report.",
+                    "This is the business and technical documentation package.",
+                ],
+                [
+                    "src/enterprise_knowledge_platform/",
+                    "Python source code for ingestion, vector store, RAG chain, API, workflow, and UI support.",
+                    "This is the actual application implementation.",
+                ],
+                [
+                    "notebooks/",
+                    "Google Colab notebook.",
+                    "This helps run the project in a browser without local setup.",
+                ],
+                [
+                    "scripts/",
+                    "Run scripts and report builders.",
+                    "These automate web startup, Gradio startup, demos, and PDF generation.",
+                ],
+                [
+                    "tests/",
+                    "Configuration and guardrail tests.",
+                    "These validate important safety and setup behavior.",
+                ],
+            ],
+            [1.55, 2.25, 2.7],
+            styles,
+        )
+    )
+
+    story.append(para("3. Where The Documents Came From", styles["H1"]))
+    story.append(
+        para(
+            "The banking documents are original synthetic documents created for this project. "
+            "They are designed to look like the type of internal knowledge a bank may use, but "
+            "they are not copied from a real bank and they do not contain confidential data or "
+            "real customer information.",
+            styles["Body"],
+        )
+    )
+    for item in [
+        "Local folder: data/banking_knowledge.",
+        "GitHub folder: data/banking_knowledge/ in the project repository.",
+        "Documentation folder: docs/ contains the business and architecture documents.",
+        "PDF location: docs/Enterprise_Knowledge_Intelligence_RAG_Report.pdf.",
+        "Reference links are listed in docs/references.md and are used only as implementation references.",
+    ]:
+        story.append(bullet(item, styles["Bullet"]))
+
+    story.append(para("4. Business Requirements", styles["H1"]))
     story.append(
         para(
             "The business requirement is to reduce knowledge search friction while preserving "
@@ -243,7 +319,7 @@ def build_story(styles: dict[str, ParagraphStyle]) -> list:
         )
     )
 
-    story.append(para("3. Knowledge Corpus", styles["H1"]))
+    story.append(para("5. Knowledge Corpus", styles["H1"]))
     story.append(
         para(
             "The repository includes an original synthetic corpus covering customer identity, "
@@ -253,14 +329,42 @@ def build_story(styles: dict[str, ParagraphStyle]) -> list:
         )
     )
     for item in [
-        "Source files live under data/banking_knowledge.",
+        "customer_identity_and_kyc_policy.md: customer onboarding, identity checks, and KYC refresh rules.",
+        "payments_and_sanctions_operations.md: payment screening, sanctions review, and operations handling.",
+        "retail_dispute_resolution_sop.md: debit-card dispute intake and provisional credit guidance.",
+        "commercial_lending_policy.md: credit exception evidence and lending controls.",
+        "contact_center_escalation_playbook.md: customer-service routing and escalation patterns.",
+        "risk_controls_and_model_governance.md: AI governance, model risk, and control expectations.",
+        "enterprise_knowledge_taxonomy.md: content ownership, domains, and knowledge classification.",
+        "control_catalog.csv: structured control evidence for banking risk and operations.",
         "Markdown files represent policy and SOP material.",
         "The CSV catalog demonstrates structured control evidence.",
         "No real bank policy or customer data is included.",
     ]:
         story.append(bullet(item, styles["Bullet"]))
 
-    story.append(para("4. Architecture", styles["H1"]))
+    story.append(para("6. Tools And Technologies Used", styles["H1"]))
+    story.append(
+        add_table(
+            [
+                ["Tool", "Used For"],
+                ["Python", "Main backend language and package structure."],
+                ["LangChain", "Document loading, chunking, retrieval, prompt orchestration, and model integrations."],
+                ["ChromaDB", "Local persistent vector database for storing document embeddings."],
+                ["Google Gemini API", "Default embedding and chat model provider."],
+                ["FastAPI", "API endpoints and browser web interface backend."],
+                ["Gradio", "Simple web demo interface for Google Colab and local demos."],
+                ["Uvicorn", "Runs the FastAPI server."],
+                ["ReportLab", "Generates this PDF report."],
+                ["pytest", "Runs lightweight tests for settings and guardrails."],
+                ["GitHub", "Stores and shares the complete project repository."],
+            ],
+            [1.7, 4.8],
+            styles,
+        )
+    )
+
+    story.append(para("7. Architecture", styles["H1"]))
     story.append(
         para(
             "The architecture separates ingestion, retrieval, answer generation, and workflow "
@@ -294,7 +398,7 @@ def build_story(styles: dict[str, ParagraphStyle]) -> list:
     )
 
     story.append(PageBreak())
-    story.append(para("5. Workflow", styles["H1"]))
+    story.append(para("8. Workflow", styles["H1"]))
     story.append(
         add_table(
             [
@@ -319,7 +423,65 @@ def build_story(styles: dict[str, ParagraphStyle]) -> list:
         )
     )
 
-    story.append(para("6. Code Overview", styles["H1"]))
+    story.append(para("9. Web Interface Behavior", styles["H1"]))
+    story.append(
+        para(
+            "The project includes two browser-friendly interfaces. FastAPI serves the main web UI, "
+            "and Gradio provides an easy interface for Google Colab. When a user asks a question, "
+            "the screen shows more than just answer text; it also explains how the answer should "
+            "be handled operationally.",
+            styles["Body"],
+        )
+    )
+    for item in [
+        "API status such as API online - gemini.",
+        "Ingestion button to index the banking documents into ChromaDB.",
+        "Question input box and sample banking questions.",
+        "Ask only mode for a direct RAG response.",
+        "Workflow mode for intent classification, answer generation, next action, and review flag.",
+        "Grounded answer generated from retrieved knowledge chunks.",
+        "Intent badge such as payments, compliance, lending, dispute, or general.",
+        "Next action recommendation, such as route to compliance or create an operations case.",
+        "Human review flag showing whether the topic requires manual review.",
+        "Automation notes explaining what the workflow did.",
+        "Retrieved source list showing source document name, file type, and chunk index.",
+    ]:
+        story.append(bullet(item, styles["Bullet"]))
+    story.append(
+        add_callout(
+            "<b>Example UI result:</b> If the user asks, 'What should operations do when a wire "
+            "payment is flagged for sanctions review?', the interface should show a grounded "
+            "answer, source citations from the payments and sanctions document, a human-review "
+            "requirement, and a next action to route the case to Financial Crimes Compliance.",
+            styles,
+        )
+    )
+
+    story.append(para("10. Latency And Performance Expectation", styles["H1"]))
+    story.append(
+        para(
+            "The prototype target is a mean answer latency below 5 seconds after the documents "
+            "are already indexed. Retrieval from local ChromaDB is usually fast, often under one "
+            "second for this small corpus. Most of the waiting time comes from the Gemini API call "
+            "that generates the final response.",
+            styles["Body"],
+        )
+    )
+    story.append(
+        add_table(
+            [
+                ["Activity", "Expected Latency"],
+                ["ChromaDB retrieval", "Usually under 1 second for the prototype corpus."],
+                ["Gemini answer generation", "Commonly 3 to 8 seconds depending on network, quota, and API response time."],
+                ["End-to-end answer", "Target average below 5 seconds after indexing; can be longer on free-tier or busy Colab sessions."],
+                ["First ingestion", "Longer than answering because documents must be embedded and stored first."],
+            ],
+            [1.8, 4.7],
+            styles,
+        )
+    )
+
+    story.append(para("11. Code Overview", styles["H1"]))
     story.append(
         para(
             "The code uses current LangChain integration patterns for ChromaDB and Gemini models. "
@@ -361,7 +523,17 @@ uvicorn enterprise_knowledge_platform.api:app --reload""",
         )
     )
 
-    story.append(para("7. Governance And Security", styles["H1"]))
+    story.append(para("12. Demo Questions", styles["H1"]))
+    for item in [
+        "What should operations do when a wire payment is flagged for sanctions review?",
+        "What evidence is required before approving a commercial lending exception?",
+        "Can an employee promise provisional credit for a debit-card dispute?",
+        "Which customer-service inquiries should be escalated to compliance?",
+        "What are the governance controls for high-risk AI answers in banking?",
+    ]:
+        story.append(bullet(item, styles["Bullet"]))
+
+    story.append(para("13. Governance And Security", styles["H1"]))
     for item in [
         "All production source documents require owner, review date, domain, risk tier, and audience metadata.",
         "Document-level entitlements should filter retrieval before answer generation.",
@@ -371,7 +543,7 @@ uvicorn enterprise_knowledge_platform.api:app --reload""",
     ]:
         story.append(bullet(item, styles["Bullet"]))
 
-    story.append(para("8. Testing Strategy", styles["H1"]))
+    story.append(para("14. Testing Strategy", styles["H1"]))
     story.append(
         add_table(
             [
@@ -387,7 +559,7 @@ uvicorn enterprise_knowledge_platform.api:app --reload""",
         )
     )
 
-    story.append(para("9. Production Roadmap", styles["H1"]))
+    story.append(para("15. Production Roadmap", styles["H1"]))
     for item in [
         "Add identity-aware retrieval and role-based access controls.",
         "Integrate with source repositories and workflow systems.",
@@ -397,7 +569,20 @@ uvicorn enterprise_knowledge_platform.api:app --reload""",
     ]:
         story.append(bullet(item, styles["Bullet"]))
 
-    story.append(para("10. References", styles["H1"]))
+    story.append(para("16. Human Presentation Summary", styles["H1"]))
+    story.append(
+        para(
+            "In simple terms, this project is like a smart banking knowledge assistant. A bank "
+            "employee asks a question, the system searches the approved banking documents, and "
+            "then Gemini writes an answer using only the retrieved evidence. The employee also "
+            "sees where the answer came from, what action should happen next, and whether a "
+            "human reviewer must approve the case. This makes the project useful for faster "
+            "knowledge lookup while still respecting banking controls.",
+            styles["Body"],
+        )
+    )
+
+    story.append(para("17. References", styles["H1"]))
     for item in [
         "LangChain Chroma vector store integration: https://docs.langchain.com/oss/python/integrations/vectorstores/chroma",
         "LangChain Google Generative AI chat integration: https://docs.langchain.com/oss/python/integrations/chat/google_generative_ai",
